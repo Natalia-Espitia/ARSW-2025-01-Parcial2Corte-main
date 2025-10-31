@@ -37,7 +37,7 @@ import org.springframework.web.bind.annotation.RestController;
 public class OrdersAPIController {
     private RestaurantOrderServicesStub restaurantOrderServices = new RestaurantOrderServicesStub();
 
-    @RequestMapping(method = RequestMethod.GET)
+    @RequestMapping(method = RequestMethod.GET, path = "/orders")
     public ResponseEntity<?> getOrders() {
         try {
             Map<Integer, Order> orders = restaurantOrderServices.getOrders();
