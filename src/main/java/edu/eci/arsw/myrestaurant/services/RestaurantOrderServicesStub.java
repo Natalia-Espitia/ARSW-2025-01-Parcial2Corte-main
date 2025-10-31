@@ -108,4 +108,8 @@ public class RestaurantOrderServicesStub implements RestaurantOrderServices {
         tableOrders.put(3, o2);
     }
 
+    public Map<Integer, Order> getOrders() {
+        return tableOrders;
+    }
+
 }

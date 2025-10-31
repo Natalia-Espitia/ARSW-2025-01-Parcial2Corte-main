@@ -35,6 +35,25 @@ import org.springframework.web.bind.annotation.RestController;
  * @author hcadavid
  */
 public class OrdersAPIController {
+    private RestaurantOrderServicesStub restaurantOrderServices = new RestaurantOrderServicesStub();
 
-    
+    @RequestMapping(method = RequestMethod.GET)
+    public ResponseEntity<?> getOrders() {
+        try {
+            Map<Integer, Order> orders = restaurantOrderServices.getOrders();
+            return new ResponseEntity<>(orders, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @RequestMapping(method = RequestMethod.POST)
+    public ResponseEntity<?> addNewOrderToTable(@RequestBody Order o) {
+        try {
+            restaurantOrderServices.addNewOrderToTable(o);
+            return new ResponseEntity<>("Orden agregada exitosamente a la mesa " + o.getTableNumber(), HttpStatus.CREATED);
+        } catch (Exception e) {
+            return new ResponseEntity<>(e.getMessage(), HttpStatus.FORBIDDEN);
+        }
+    } 
 }
